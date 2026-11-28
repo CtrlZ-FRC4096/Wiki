@@ -47,7 +47,7 @@ Wiring is the same as the Kraken X60:
 
 ## 4. LED Status Indicators
 
-The X44 uses the same Talon FX blink codes as the X60. See the [Kraken X60 LED table]({% link docs/Electrical/Components/Kraken_X60.md %}#led-status-indicators "Kraken X60 Page"). The most common codes are:
+The X44 uses the same Talon FX blink codes as the X60. See the [Kraken X60 LED table]({% link docs/Electrical/Components/Kraken_X60.md %}#4-led-status-indicators "Kraken X60 Page"). The most common codes are:
 
 - **Alternating red:** no CAN signal.
 - **Alternating orange:** CAN is OK but no Phoenix robot code is running.
