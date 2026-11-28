@@ -7,7 +7,7 @@ nav_order: 8
 # Main Breaker
 
 **Component type:** 120 A circuit breaker (the robot's main power switch)<br>
-**Vendor/Manufacturer:** Eaton (Cooper) Bussmann CB185-120 is the most common. See the allowed part numbers below.
+**Vendor/Manufacturer:** Littelfuse (allowed starting in 2027), Eaton (Cooper) Bussmann, or Optifuse. See the allowed part numbers below.
 
 ## 1. Overview & Purpose
 
@@ -27,7 +27,11 @@ The rules require it to be **quickly and safely accessible from the outside of t
 | Type | Thermal, manual reset |
 | Communication | None |
 
-**Allowed part numbers (2026 game manual, rule R609):** Cooper Bussmann CB185-120, CB185F-120, CB285-120, CB285F-120, CB285120F, or Optifuse 153120 / 253120. **No other breaker is legal as the main breaker**, even if it is also rated 120 A. Check the current season's manual, as the list can change.
+**Allowed part numbers:** the game manual lists the exact breakers that are legal as the main breaker. Any breaker not on the list is illegal, even if it is also rated 120 A.
+- The 2026 manual (rule R609) allows Cooper Bussmann CB185-120, CB185F-120, CB285-120, CB285F-120, and CB285120F, and Optifuse 153120 and 253120.
+- **Starting in 2027, Littelfuse 120 A breakers are also allowed** (see the [Littelfuse Hi-Amp breaker datasheet](https://www.littelfuse.com/assetdocs/hi-amp-thermo-circuit-breakers-datasheet?assetguid=846e7428-3620-43e0-967a-30bee7ae9495 "Littelfuse Hi-Amp Breaker Datasheet"){:target="_blank"}).
+
+Always check the current season's manual for the exact part numbers. Only a **120 A** breaker is allowed: the same style of breaker in a 150 A rating is not legal.
 
 A thermal breaker does **not** trip the instant you go over 120 A. It trips once it has heated up, so short bursts well above 120 A (like a drivetrain accelerating) are normal. Long, heavy current draw (pushing matches, stalled motors) is what trips it.
 
