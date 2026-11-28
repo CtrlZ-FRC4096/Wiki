@@ -36,6 +36,7 @@ Specs are from the [PDP 2.0 User's Guide](https://ctre.download/files/user-manua
 **Input:** run 4 or 6 AWG wire from the 120 A main breaker to the **positive** stand-off and from the battery negative to the **negative** stand-off. Put the ring terminal flat on the stand-off, then the **split (lock) washer**, then the M6 × 10 mm bolt. Tighten to snug, **no more than 2.5 N·m**, or you can damage the board. The split washer keeps the bolt from vibrating loose. Then fit the input terminal covers from the hardware kit.
 
 **Outputs:** each channel has a positive and a negative WAGO clamp.
+
 1. Strip the wire to **3/8"**.
 2. Put the WAGO tool (or another sturdy flat edge) into the top slot and pry it open, pressing toward the board so the tool doesn't slip.
 3. Push the wire into the round opening, release, and tug the wire to check it is clamped.

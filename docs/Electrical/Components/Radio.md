@@ -31,6 +31,7 @@ Specs are from the [Vivid-Hosting radio documentation](https://frc-radio.vivid-h
 ## 3. Wiring & Connections
 
 **Power:** there are two ways to power the radio. **Use only one.**
+
 - **12 V into the Weidmuller connector** from the robot's power distribution, or
 - **Passive PoE into the RIO port**, for example from a REV Radio Power Module (RPM).
 
@@ -55,6 +56,7 @@ Vivid-Hosting suggests **avoiding an Ethernet switch** when possible. If you nee
 ## 4. Mounting
 
 The 6 GHz signal is easy to block, so where the radio sits matters a lot. From Vivid-Hosting's mounting guide:
+
 - Mount it **high and on the outside** of the robot, with the status LEDs facing out. LEDs pointing down is not acceptable.
 - Keep anything else at least **12 inches** away, except on the back side (opposite the LEDs).
 - Mount it against a **metal tube or plate**, which acts as a heatsink. A hot radio has more lag: about 5 ms normally, up to about 40 ms when hot.
