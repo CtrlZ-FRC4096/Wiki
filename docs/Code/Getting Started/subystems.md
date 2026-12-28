@@ -89,7 +89,7 @@ class Intake(Subsystem):
         self.robot = robot
         self.intake_motor = hardware.TalonFX(const.INTAKE_MOTOR_CAN_ID, "rio")
         self.pivot_motor = hardware.TalonFX(const.INTAKE_PIVOT_CAN_ID, "rio")
-        intake_run = False
+        self.robot.intake_run = False
 
     def stop(self):
         self.intake_motor.stop() #These functions will have more detailed instructions for the motor
@@ -100,9 +100,9 @@ class Intake(Subsystem):
         self.pivot_motor.lower()
 
     def periodic(self):
-        if intake_run: #The intake_run flag is changed in the OI
+        if self.robot.intake_run: #The intake_run flag is changed in the OI
             self.run()
-        else
+        else:
             self.stop()
 {% endraw %}```
 
@@ -133,11 +133,11 @@ class OI:
         self.driver1 = XboxCommandController(0)
         self.driver2 = XboxCommandController(1)
 
-    @self.driver1.Y.whenHeld #Deploy Intake
+        @self.driver1.Y.whenHeld #Deploy Intake
         def _():
             self.robot.intake_run = True
 
-    @self.driver1.Y.whenRelased #Retract Intake
+        @self.driver1.Y.whenReleased #Retract Intake
         def _():
             self.robot.intake_run = False
 {% endraw %}```

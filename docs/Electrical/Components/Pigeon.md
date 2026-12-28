@@ -38,7 +38,7 @@ The Pigeon comes with wires already attached:
 | Yellow ×2 | CAN H (both yellows are connected inside) |
 | Green ×2 | CAN L (both greens are connected inside) |
 
-Power it from a low-current fused channel on the PDH. Wire the CAN pairs **in** from the previous device and **out** to the next.
+Power it from a low-current fused channel on the PDP. Wire the CAN pairs **in** from the previous device and **out** to the next.
 
 **Mounting:** where the Pigeon is mounted affects its accuracy.
 

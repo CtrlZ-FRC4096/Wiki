@@ -15,7 +15,7 @@ nav_order: 6
 
 The Kraken X44 is the smaller version of the [Kraken X60]({% link docs/Electrical/Components/Kraken_X60.md %} "Kraken X60 Page"). It is 44 mm across instead of 60 mm and weighs 0.75 lb instead of 1.2 lb. It is a drop-in, lower-power replacement for the X60, for mechanisms where space and weight matter more than raw power: intakes, indexers, rollers, and light arms.
 
-Like the X60, it has a CTRE **Talon FX** controller built in. It is wired, configured, and programmed exactly the same way: power from the PDH, commands over CAN, and set up with Phoenix Tuner X and Phoenix 6.
+Like the X60, it has a CTRE **Talon FX** controller built in. It is wired, configured, and programmed exactly the same way: power from the PDP, commands over CAN, and set up with Phoenix Tuner X and Phoenix 6.
 
 ## 2. Key Specifications
 
@@ -27,7 +27,7 @@ Like the X60, it has a CTRE **Talon FX** controller built in. It is wired, confi
 | Stall current | 279 A | 329 A |
 | Peak power | 835 W | 966 W |
 
-- **Supply:** 12 V nominal, from a PDH channel with a 40 A breaker.
+- **Supply:** 12 V nominal, from a PDP channel with a 40 A breaker.
 - **Communication:** CAN bus.
 - **Weight:** 0.75 lb. **Diameter:** 44 mm.
 
@@ -39,7 +39,7 @@ Specs are from the [WCP Kraken X44 documentation](https://docs.wcproducts.com/we
 
 Wiring is the same as the Kraken X60:
 
-- **Power:** 18" 10 AWG red and black leads to a 40 A PDH channel. The terminal screws are #6-32, torqued to **0.9 N·m**.
+- **Power:** 18" 10 AWG red and black leads to a 40 A PDP channel. The terminal screws are #6-32, torqued to **0.9 N·m**.
 - **CAN:** an 18" 22 AWG yellow/green Y-harness for daisy-chaining. The terminal screws are #4-40, torqued to **0.6 N·m**.
 - Do not use longer screws than the ones supplied, because they can damage the controller.
 

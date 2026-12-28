@@ -15,7 +15,7 @@ nav_order: 2
 
 The Kraken X60 is our main high-power motor, used on drivetrains (swerve drive and steer) and heavy mechanisms like elevators, arms, and shooters. It is brushless, and its motor controller, a CTRE **Talon FX**, is built into the back of the motor. That means:
 
-- There is no separate motor controller to mount or wire. Power goes straight from the PDH to the motor.
+- There is no separate motor controller to mount or wire. Power goes straight from the PDP to the motor.
 - Commands come over the **CAN bus**, and the motor reports its position, speed, current, and temperature back over CAN.
 - It has a built-in encoder, so you get position and velocity feedback without adding a sensor.
 
@@ -31,7 +31,7 @@ It is set up in Phoenix Tuner X and controlled in code with Phoenix 6, the same 
 | Stall current | 366 A | 483 A |
 | Peak power | 1,108 W | 1,405 W |
 
-- **Supply:** 12 V nominal, from a PDH channel with a 40 A breaker.
+- **Supply:** 12 V nominal, from a PDP channel with a 40 A breaker.
 - **Communication:** CAN bus.
 - **Weight:** 1.2 lb. **Diameter:** 60 mm.
 
@@ -45,7 +45,7 @@ Specs are from the [WCP Kraken X60 documentation](https://docs.wcproducts.com/we
 
 Each Kraken X60 comes with:
 
-- **Power leads:** 18" of 10 AWG red and black wire, screwed to the motor's power terminals. Red goes to + and black to − on a 40 A PDH channel.
+- **Power leads:** 18" of 10 AWG red and black wire, screwed to the motor's power terminals. Red goes to + and black to − on a 40 A PDP channel.
 - **CAN leads:** an 18" 22 AWG twisted yellow/green Y-harness, screwed to the CAN terminals. It has two CAN connections, so the bus can come **in** on one and go **out** on the other to the next device (daisy-chaining).
 
 The terminal screws are small, so torque them gently: **0.9 N·m** for the power screws (#6-32) and **0.6 N·m** for the CAN screws (#4-40). WCP warns: *do not use longer screws in either location. Longer screws may damage the controller.*

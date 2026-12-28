@@ -93,7 +93,7 @@ self.elevator_motor = hardware.TalonFX(const.ELEVATOR_MOTOR_CAN_ID, "rio")  # Me
 self.angle_encoder = hardware.CANcoder(cancoder_id, "carnivore")
 
 # Pigeon2 IMU for robot orientation
-self.imu = hardware.Pigeon2(const.GYRO_ID, "rio")
+self.imu = hardware.Pigeon2(const.SWERVE_PIGEON_ID, "carnivore")
 
 # CANrange for distance measurement
 self.end_effector_reef_alignment_can_range = CANrange(const.END_EFFECTOR_REEF_ALIGNMENT_CANRANGE, "rio")
@@ -164,8 +164,8 @@ is_detected = self.canrange_end_effector.get_is_detected().value
 ## Multiple CAN Bus Architecture
 
 The code leverages Phoenix6's support for multiple CAN buses:
-- **"rio"** - Standard RoboRIO CAN bus for core mechanisms
-- **"carnivore"** - Separate CAN bus for drivetrain, reducing bus utilization
+- **"rio"** - Standard RoboRIO CAN bus. The 2025 robot used it for the mechanisms
+- **"carnivore"** - Separate CANivore bus. The 2025 robot used it for the drivetrain. The 2026 robot uses it for the drivetrain, the Pigeon and the mechanisms
 
 ## Integration with WPILib
 
@@ -178,8 +178,12 @@ from wpimath.kinematics import SwerveModuleState
 # Converting Phoenix6 readings to WPILib types
 def getState(self):
     return SwerveModuleState(
-        self.drive_motor.get_velocity().value * const.SWERVE_WHEEL_CIRCUMFERENCE,
-        Rotation2d(self.angle_encoder.get_absolute_position().value),
+        # Motor rotations per second -> wheel rotations per second -> meters per second
+        self.drive_motor.get_velocity().value
+        / const.SWERVE_DRIVE_GEAR_RATIO
+        * const.SWERVE_WHEEL_CIRCUMFERENCE,
+        # Phoenix 6 reports rotations. Rotation2d(x) expects radians.
+        Rotation2d.fromRotations(self.angle_encoder.get_absolute_position().value),
     )
 ```
 

@@ -76,15 +76,31 @@ checks. This is a property of the mechanism. A mechanism with sufficient
 damping and correct feedforward needs only a small feedback gain. For this
 reason, the elevator is the mechanism to learn on.
 
-On the robot the configuration is:
+The simulator uses inches. Phoenix 6 uses **rotations**. Find the distance that
+the carriage moves for one rotation of the drum. For a single-stage elevator,
+this is the circumference of the drum.
+
+Multiply `kV` and `kP` by this distance. Divide the profile limits by it. `kG`
+is in volts and does not change.
+
+On the robot, with a voltage control request, the configuration is:
 
 ```python
-config.slot0.k_g = 0.60
-config.slot0.k_v = 0.18
-config.slot0.k_p = 2.0
-config.motion_magic.motion_magic_cruise_velocity = 45
-config.motion_magic.motion_magic_acceleration = 100
+# Inches of carriage movement for one drum rotation.
+INCHES_PER_ROTATION = math.pi * const.ELEVATOR_DRUM_DIAMETER_INCHES
+
+# Motor rotations for one drum rotation. The position is then in drum rotations.
+config.feedback.sensor_to_mechanism_ratio = const.ELEVATOR_GEAR_RATIO
+
+config.slot0.k_g = 0.60                       # volts
+config.slot0.k_v = 0.18 * INCHES_PER_ROTATION  # volts for each rotation per second
+config.slot0.k_p = 2.0 * INCHES_PER_ROTATION   # volts for each rotation of error
+config.motion_magic.motion_magic_cruise_velocity = 45 / INCHES_PER_ROTATION
+config.motion_magic.motion_magic_acceleration = 100 / INCHES_PER_ROTATION
 ```
+
+Give the target in rotations also. For example, 30 inches is
+`30 / INCHES_PER_ROTATION`.
 
 </details>
 

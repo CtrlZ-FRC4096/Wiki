@@ -84,16 +84,29 @@ increases the sensor noise and the oscillation returns.
 `kG` is approximately 0.45. `kV` is approximately 0.05. `kP` is approximately
 1.5. `kD` is approximately 0.06.
 
-On the robot the configuration is:
+The simulator uses degrees. Phoenix 6 uses **rotations**. One rotation is 360°.
+Therefore multiply `kV`, `kP` and `kD` by 360. Divide the profile limits by
+360. `kG` is in volts and does not change.
+
+On the robot, with a voltage control request, the configuration is:
 
 ```python
-config.slot0.k_g = 0.45
-config.slot0.k_v = 0.05
-config.slot0.k_p = 1.5
-config.slot0.k_d = 0.06
-config.motion_magic.motion_magic_cruise_velocity = 150
-config.motion_magic.motion_magic_acceleration = 300
+# Motor rotations for one arm rotation. The position is then in arm rotations.
+config.feedback.sensor_to_mechanism_ratio = const.ARM_GEAR_RATIO
+
+# Multiply kG by the cosine of the arm angle. The default is ELEVATOR_STATIC.
+config.slot0.gravity_type = signals.GravityTypeValue.ARM_COSINE
+
+config.slot0.k_g = 0.45        # volts
+config.slot0.k_v = 0.05 * 360  # volts for each rotation per second
+config.slot0.k_p = 1.5 * 360   # volts for each rotation of error
+config.slot0.k_d = 0.06 * 360  # volts for each rotation per second of error
+config.motion_magic.motion_magic_cruise_velocity = 150 / 360  # rotations per second
+config.motion_magic.motion_magic_acceleration = 300 / 360     # rotations per second squared
 ```
+
+The position must be 0 when the arm is horizontal. If it is not, the cosine is
+incorrect. Give the target in rotations also. For example, 90° is `90 / 360`.
 
 </details>
 
