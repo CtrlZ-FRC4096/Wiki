@@ -23,8 +23,10 @@ the mechanism move to the target quickly. The mechanism then stops at the
 target and stays there.
 
 This page gives the method. The three pages after it let you do the method on a
-simulated mechanism in your browser. The simulators use the same units and the
-same sequence as the robot.
+simulated mechanism in your browser. The simulators use the same sequence as
+the robot. The arm simulator uses degrees and the elevator simulator uses
+inches. Phoenix 6 uses rotations, thus you must convert those gains for the
+robot. Each page shows the conversion.
 
 - [How to Tune a Flywheel](../tuning-flywheel) — velocity control
 - [How to Tune an Arm](../tuning-arm) — position control against gravity
@@ -173,7 +175,7 @@ in a commit message.
 
 ## References
 
-- [WPILib: Introduction to controls tuning](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-introduction.html){:target="_blank"} — the source for these simulators
+- [WPILib: Introduction to controls tuning](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tutorial-intro.html){:target="_blank"} — the source for these simulators
 - [WPILib: Introduction to PID](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-pid.html){:target="_blank"}
 - [WPILib: Introduction to feedforward](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-feedforward.html){:target="_blank"}
 - [CTRE Phoenix 6: closed-loop control](https://v6.docs.ctr-electronics.com/en/stable/docs/api-reference/device-specific/talonfx/closed-loop-requests.html){:target="_blank"}

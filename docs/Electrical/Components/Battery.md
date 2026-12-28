@@ -59,7 +59,7 @@ None. Check a battery's state with the battery beak or the voltage shown on the 
 | Robot browns out or feels slow | The battery isn't fully charged, or it's old and its internal resistance has gone up. | Charge it fully. If it is still weak, test it and retire it from competition use. |
 | Robot loses power when hit | Loose terminal bolts or a loose SB50 connection. | Tighten the bolts with Nord-Lock washers, and check the SB50 crimp and housing. |
 | Battery case cracked or swollen | It was dropped or damaged. | Remove it from service right away. Don't charge or use it. |
-| Battery dead after sitting a while | Self-discharge (about 8% per month). | Keep batteries on a charger or top them up before events. |
+| Battery dead after sitting a while | Self-discharge. A stored battery loses about 8% in the first month and about 20% in six months. | Keep batteries on a charger or top them up before events. |
 
 ## 6. Official Documentation
 

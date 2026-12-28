@@ -36,15 +36,17 @@ for almost all bindings:
 | Decorator | When the function operates |
 |:----------|:---------------------------|
 | `whenPressed` | One time, on the loop when the button goes down |
-| `whenHeld` | Each loop while the button is down. This is approximately 50 times each second |
+| `whenHeld` | The function starts when the button goes down, and is cancelled when the button goes up. A plain function operates **one** time. A generator that uses `yield` in a loop continues while the button is down |
 | `whenReleased` | One time, on the loop when the button goes up |
 
 To select the correct decorator is most of the work. These rules come from
 failures at competitions:
 
 - **Use `whenPressed` for a single action.** Examples are a shot, a change of
-  state, and a gyro reset. If you use `whenHeld` for a single action, the
-  action occurs 50 times each second.
+  state, and a gyro reset.
+- **To repeat code while the button is down, use a generator.** Write
+  `while True:` and put a `yield` at the end of the loop. A plain function does
+  not repeat.
 - **A continuous action needs `whenHeld` and `whenReleased`.** `whenHeld`
   starts the intake. Nothing stops the intake unless you write the
   `whenReleased` function. This is the most frequent error in this file.
@@ -76,7 +78,12 @@ gives the reason for these two values.
 
 The robot below has an intake, a shooter and a driver station. Write the
 bindings, load them, then complete a scoring cycle with your keyboard. Your
-Python operates 50 times each second, with the same rules as the robot.
+Python operates 50 times each second.
+
+{: .important }
+> This exercise uses a simpler model than the robot. In the exercise,
+> `whenHeld` operates your function on each loop. On the robot, a plain function
+> with `whenHeld` operates one time.
 
 The cycle is:
 
